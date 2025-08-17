@@ -67,6 +67,8 @@ var goModuleTypesAreWrapped = false
 func RunBlueprint(args Args, stopBefore StopBefore, ctx *blueprint.Context, config interface{}) ([]string, error) {
 	runtime.GOMAXPROCS(runtime.NumCPU())
 
+	debug.SetMemoryLimit(22 * (1 << 30))
+
 	if args.NoGC {
 		debug.SetGCPercent(-1)
 	}
